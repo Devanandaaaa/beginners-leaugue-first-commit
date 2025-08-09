@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Tracker - Summary</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-chart-bar"></i>
+                Financial Summary
+            </div>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="index.html" class="nav-btn">
+                    <i class="fas fa-plus"></i>
+                    Add Transaction
+                </a>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="summary-card income">
+                <div class="summary-icon">
+                    <i class="fas fa-arrow-up"></i>
+                </div>
+                <div class="summary-info">
+                    <h3>Total Income</h3>
+                    <p class="summary-amount" id="totalIncome">$0.00</p>
+                </div>
+            </div>
+            <div class="summary-card expense">
+                <div class="summary-icon">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                <div class="summary-info">
+                    <h3>Total Expenses</h3>
+                    <p class="summary-amount" id="totalExpenses">$0.00</p>
+                </div>
+            </div>
+            <div class="summary-card balance">
+                <div class="summary-icon">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <div class="summary-info">
+                    <h3>Net Balance</h3>
+                    <p class="summary-amount" id="netBalance">$0.00</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-container">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3><i class="fas fa-pie-chart"></i> Expenses by Category</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="expensePieChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-line"></i> Monthly Trend</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="monthlyTrendChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div class="breakdown-section">
+            <div class="breakdown-card">
+                <div class="breakdown-header">
+                    <h3><i class="fas fa-list-alt"></i> Income Breakdown</h3>
+                </div>
+                <div id="incomeBreakdown" class="breakdown-list">
+                    <!-- Income breakdown will be populated here -->
+                </div>
+            </div>
+            <div class="breakdown-card">
+                <div class="breakdown-header">
+                    <h3><i class="fas fa-receipt"></i> Expense Breakdown</h3>
+                </div>
+                <div id="expenseBreakdown" class="breakdown-list">
+                    <!-- Expense breakdown will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="recent-transactions">
+            <div class="transactions-header">
+                <h3><i class="fas fa-clock"></i> Recent Transactions</h3>
+                <div class="date-filter">
+                    <label for="summaryDateFilter">Filter by Month:</label>
+                    <input type="month" id="summaryDateFilter">
+                </div>
+            </div>
+            <div id="recentTransactionsList">
+                <!-- Recent transactions will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize summary page when loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSummaryPage();
+        });
+    </script>
+</body>
+</html>
